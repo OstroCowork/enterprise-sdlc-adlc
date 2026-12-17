@@ -13,8 +13,8 @@
   "description": "4-stage enterprise pipeline: Architecture Plan -> Full-Stack Implementation -> Security Audit -> Vitest Verification.",
   "routingPolicy": {
     "smallWorkspaceMaxEntries": 8,
-    "defaultMaxOutputTokens": 1800,
-    "stageSummaryMaxChars": 1400,
+    "defaultMaxOutputTokens": 4096,
+    "stageSummaryMaxChars": 1600,
     "reuseSummaryHint": "Reuse verified facts from Prior Stage Output without re-reading unchanged files; output concise bullets only.",
     "intentRoutes": [
       {
@@ -23,7 +23,7 @@
         "excludeRegex": "\\b(implement|build|create|add|write|edit|fix|refactor|update|modify|delete|migrate)\\b",
         "stageIds": ["architecture"],
         "stageModeOverride": "read_only",
-        "maxOutputTokens": 900,
+        "maxOutputTokens": 2500,
         "focusDirective": "## Focused Responsibility: Read-Only Code Review\nDownstream implementation and test stages are skipped. Batch-read only relevant files once and deliver concise findings."
       }
     ]
@@ -35,7 +35,7 @@
       "kind": "sequential",
       "roleMode": "read_only",
       "isLeadPlanner": true,
-      "maxOutputTokens": 1200,
+      "maxOutputTokens": 3500,
       "enabled": true,
       "maxAgents": 1,
       "assignedAgents": [
