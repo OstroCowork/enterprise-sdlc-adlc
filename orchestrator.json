@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0",
+  "type": "orchestrations",
+  "slug": "enterprise-sdlc-adlc",
+  "name": "enterprise-sdlc-adlc",
+  "displayName": "Enterprise SDLC + ADLC Pipeline",
+  "version": "1.0.0",
+  "category": "enterprise-sdlc",
+  "publisherTier": "official_optional",
+  "removable": true,
+  "entryStageId": "architecture",
+  "audience": "system_only",
+  "description": "4-stage enterprise pipeline: Architecture Plan -> Full-Stack Implementation -> Security Audit -> Vitest Verification.",
+  "stages": [
+    {
+      "id": "architecture",
+      "name": "1. Architecture & Contracts",
+      "kind": "sequential",
+      "enabled": true,
+      "maxAgents": 1,
+      "assignedAgents": [
+        "principal-solid-architect"
+      ],
+      "boundSkills": [
+        "solid-typescript-architect"
+      ],
+      "prompt": "Analyze requirements, inspect relevant files, and produce a concise SOLID implementation blueprint.",
+      "nextStages": [
+        "implementation"
+      ]
+    },
+    {
+      "id": "implementation",
+      "name": "2. Modular Implementation",
+      "kind": "parallel",
+      "enabled": true,
+      "maxAgents": 2,
+      "assignedAgents": [
+        "senior-fullstack-engineer",
+        "frontend-ui-craftsman"
+      ],
+      "boundSkills": [
+        "solid-typescript-architect",
+        "react-chunk-ui-architect"
+      ],
+      "prompt": "Implement the approved blueprint cleanly within strict file line budgets and zero TypeScript errors.",
+      "nextStages": [
+        "security_gate"
+      ]
+    },
+    {
+      "id": "security_gate",
+      "name": "3. Zero-Trust Security Gate",
+      "kind": "gate",
+      "enabled": true,
+      "maxAgents": 1,
+      "assignedAgents": [
+        "security-isolation-auditor"
+      ],
+      "boundSkills": [
+        "secure-api-and-sql-guard"
+      ],
+      "prompt": "Audit all modified files for security, SQL safety, secret isolation, and governance compliance.",
+      "nextStages": [
+        "verification"
+      ]
+    },
+    {
+      "id": "verification",
+      "name": "4. Build & Vitest Verification",
+      "kind": "sequential",
+      "enabled": true,
+      "maxAgents": 1,
+      "assignedAgents": [
+        "qa-verification-engineer"
+      ],
+      "boundSkills": [
+        "automated-vitest-verification"
+      ],
+      "prompt": "Run type-check and targeted Vitest tests to verify zero regressions.",
+      "nextStages": []
+    }
+  ],
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/enterprise-sdlc-adlc#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/enterprise-sdlc-adlc/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/enterprise-sdlc-adlc.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/enterprise-sdlc-adlc"
+  }
+}
