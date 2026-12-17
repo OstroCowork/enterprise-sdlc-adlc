@@ -11,11 +11,31 @@
   "entryStageId": "architecture",
   "audience": "system_only",
   "description": "4-stage enterprise pipeline: Architecture Plan -> Full-Stack Implementation -> Security Audit -> Vitest Verification.",
+  "routingPolicy": {
+    "smallWorkspaceMaxEntries": 8,
+    "defaultMaxOutputTokens": 1800,
+    "stageSummaryMaxChars": 1400,
+    "reuseSummaryHint": "Reuse verified facts from Prior Stage Output without re-reading unchanged files; output concise bullets only.",
+    "intentRoutes": [
+      {
+        "id": "code_review",
+        "matchRegex": "\\b(review|audit|inspect|analyze|analyse|explain|summarize)\\b",
+        "excludeRegex": "\\b(implement|build|create|add|write|edit|fix|refactor|update|modify|delete|migrate)\\b",
+        "stageIds": ["architecture"],
+        "stageModeOverride": "read_only",
+        "maxOutputTokens": 900,
+        "focusDirective": "## Focused Responsibility: Read-Only Code Review\nDownstream implementation and test stages are skipped. Batch-read only relevant files once and deliver concise findings."
+      }
+    ]
+  },
   "stages": [
     {
       "id": "architecture",
       "name": "1. Architecture & Contracts",
       "kind": "sequential",
+      "roleMode": "read_only",
+      "isLeadPlanner": true,
+      "maxOutputTokens": 1200,
       "enabled": true,
       "maxAgents": 1,
       "assignedAgents": [
